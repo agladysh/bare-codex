@@ -1,9 +1,15 @@
 # Changelog
 
 One section per release, newest first. Releases are Git tags, which can be
-pinned directly (`github:agladysh/bare-codex#v0.2.2`); nothing is published
+pinned directly (`github:agladysh/bare-codex#v0.2.3`); nothing is published
 to a package registry. Each section starts with what a consumer moving their
 pin needs to know.
+
+## [0.2.3] — 2026-12-25
+
+- `@agladysh/bare-claude` is taken from its release `v0.16.0` instead of a
+  commit. The commit left the public history of bare-claude when that was
+  rewritten. The lifecycle module bare-codex uses is the same, byte for byte.
 
 ## [0.2.2] — 2026-10-22
 

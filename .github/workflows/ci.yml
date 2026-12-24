@@ -1,0 +1,21 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.13
+      # Bun fetches github: dependencies from this address; a runner of another forge sets it to its own.
+      - run: bun install --frozen-lockfile
+        env:
+          GITHUB_API_URL: https://api.github.com
+      - run: bunx tsc --noEmit
+      - run: bun test

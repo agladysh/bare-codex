@@ -13,9 +13,9 @@ test('the exported version is the package version', () => {
   expect(isJsonObject(pkg) ? pkg['version'] : null).toBe(BARE_CODEX_VERSION);
 });
 
-test('lifecycle comes from the pinned public bare-claude commit, not from a copy', () => {
+test('lifecycle comes from a public bare-claude release, not from a copy', () => {
   const pkg = manifest();
   const dependencies = isJsonObject(pkg) ? pkg['dependencies'] : null;
   const spec = isJsonObject(dependencies) ? dependencies['@agladysh/bare-claude'] : null;
-  expect(spec).toBe('github:agladysh/bare-claude#47a4d6d9469feafdced557e2346ef88e421f82ed');
+  expect(spec).toBe('github:agladysh/bare-claude#v0.16.0');
 });
